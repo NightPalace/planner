@@ -1,0 +1,136 @@
+<!--pages/stats/stats.wxml-->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="header">
+    <view class="title-section">
+      <text class="page-title">成长报告</text>
+      <text class="page-subtitle">数据见证你的每一次进步</text>
+    </view>
+    
+    <view class="header-metrics">
+      <view class="metric-card">
+        <text class="metric-icon">📊</text>
+        <view class="metric-info">
+          <text class="metric-value">{{overallStats.avgCompletion}}%</text>
+          <text class="metric-label">平均完成率</text>
+        </view>
+      </view>
+      <view class="btn-small primary" bindtap="goToCurrentMonth">
+        <text class="calendar-icon">📅</text> 本月
+      </view>
+    </view>
+  </view>
+
+  <!-- 月份导航 -->
+  <view class="month-nav-card card">
+    <view class="month-nav">
+      <view 
+        class="nav-btn"
+        data-direction="prev"
+        bindtap="navigateMonth"
+      >
+        ‹
+      </view>
+      
+      <view class="month-info">
+        <text class="month-title">{{currentYear}}年 {{monthName}}</text>
+        <text class="month-subtitle">习惯完成情况统计</text>
+      </view>
+      
+      <view 
+        class="nav-btn"
+        data-direction="next"
+        bindtap="navigateMonth"
+      >
+        ›
+      </view>
+    </view>
+  </view>
+
+  <!-- 统计内容 -->
+  <view wx:if="{{monthlyStats.length === 0}}" class="empty-state card">
+    <view class="empty-icon">
+      <text class="empty-emoji">📊</text>
+    </view>
+    <text class="empty-title">暂无统计数据</text>
+    <text class="empty-subtitle">请先添加习惯并开始记录</text>
+    <button class="btn-primary" bindtap="goToAddHabit">
+      <text class="icon">+</text>
+      去添加习惯
+    </button>
+  </view>
+
+  <view wx:else class="stats-content">
+    <!-- 习惯统计列表 -->
+    <view class="stats-list">
+      <view 
+        wx:for="{{monthlyStats}}"
+        wx:key="habitId"
+        class="card compact"
+      >
+        <view class="stat-header">
+          <view class="habit-info">
+            <view class="habit-indicator"></view>
+            <text class="habit-name">{{item.habitName}}</text>
+          </view>
+          <view class="completion-badge {{getCompletionColorClass(item.completionRate)}}">
+            {{getCompletionLabel(item.completionRate)}}
+          </view>
+        </view>
+
+        <view class="stat-metrics">
+          <view class="metric">
+            <text class="metric-value">{{item.completedDays}}</text>
+            <text class="metric-label">已完成天数</text>
+          </view>
+          <view class="metric">
+            <text class="metric-value">{{item.totalDays}}</text>
+            <text class="metric-label">总天数</text>
+          </view>
+          <view class="metric primary">
+            <text class="metric-value">{{item.completionRate}}%</text>
+            <text class="metric-label">完成率</text>
+          </view>
+          <view class="metric success">
+            <text class="metric-value">{{item.streak}}</text>
+            <text class="metric-label">连续天数</text>
+          </view>
+        </view>
+
+        <view class="progress-bar">
+          <view 
+            class="progress-fill {{getCompletionColorClass(item.completionRate)}}"
+            style="width: {{item.completionRate}}%"
+          ></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 总体统计 -->
+    <view class="overall-stats card">
+      <view class="overall-item">
+        <view class="overall-icon list">📋</view>
+        <view class="overall-info">
+          <text class="overall-value">{{overallStats.totalHabits}}</text>
+          <text class="overall-label">总习惯数</text>
+        </view>
+      </view>
+
+      <view class="overall-item">
+        <view class="overall-icon percentage">📈</view>
+        <view class="overall-info">
+          <text class="overall-value">{{overallStats.avgCompletion}}%</text>
+          <text class="overall-label">平均完成率</text>
+        </view>
+      </view>
+
+      <view class="overall-item">
+        <view class="overall-icon excellent">⭐</view>
+        <view class="overall-info">
+          <text class="overall-value">{{overallStats.excellentHabits}}</text>
+          <text class="overall-label">优秀习惯</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,92 @@
+/* components/habit-form/habit-form.wxss */
+
+.habit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+}
+
+.form-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-label {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 16rpx;
+}
+
+.form-input {
+  padding: 24rpx 32rpx;
+  border: 2rpx solid #d1d5db;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  color: #111827;
+  background: #ffffff;
+}
+
+.form-input:focus {
+  border-color: #3b82f6;
+}
+
+.form-textarea {
+  min-height: 120rpx;
+  padding: 24rpx 32rpx;
+  border: 2rpx solid #d1d5db;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  color: #111827;
+  background: #ffffff;
+}
+
+.form-picker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 32rpx;
+  border: 2rpx solid #d1d5db;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  color: #111827;
+  background: #ffffff;
+}
+
+.picker-arrow {
+  font-size: 24rpx;
+  color: #9ca3af;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1;
+}
+
+.radio-group {
+  display: flex;
+  gap: 32rpx;
+}
+
+.radio-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  font-size: 32rpx;
+  color: #374151;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  font-size: 32rpx;
+  color: #374151;
+}
+
+.form-actions {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 32rpx;
+}
+
+.form-actions button {
+  flex: 1;
+}

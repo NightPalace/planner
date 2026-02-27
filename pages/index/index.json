@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "habit-form": "/components/habit-form/habit-form",
+    "habit-card": "/components/habit-card/habit-card"
+  },
+  "navigationBarTitleText": "Planner - 习惯录入"
+}

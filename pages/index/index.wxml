@@ -1,0 +1,115 @@
+
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="header">
+    <view class="title-section">
+      <text class="page-title">我的习惯</text>
+      <text class="page-subtitle">培养好习惯，成就更好的自己</text>
+    </view>
+    
+    <button class="btn-primary add-btn" size="mini" bindtap="showAddForm">
+      <text class="icon">+</text>
+      添加习惯
+    </button>
+  </view>
+
+  <!-- 筛选器 -->
+  <view class="filters-section">
+    <view class="filter-tabs">
+      <button 
+        class="filter-tab {{filter === 'all' ? 'active' : ''}}"
+        data-filter="all"
+        bindtap="onFilterChange"
+      >
+        <text class="filter-label">全部</text>
+        <text class="filter-count">{{habits.length}}</text>
+      </button>
+      <button 
+        class="filter-tab {{filter === 'active' ? 'active' : ''}}"
+        data-filter="active"
+        bindtap="onFilterChange"
+      >
+        <text class="filter-label">进行中</text>
+        <text class="filter-count">{{activeHabitsCount}}</text>
+      </button>
+      <button 
+        class="filter-tab {{filter === 'inactive' ? 'active' : ''}}"
+        data-filter="inactive"
+        bindtap="onFilterChange"
+      >
+        <text class="filter-label">已暂停</text>
+        <text class="filter-count">{{inactiveHabitsCount}}</text>
+      </button>
+    </view>
+
+    <picker 
+      wx:if="{{categories.length > 0}}"
+      range="{{pickerRange}}"
+      value="{{categories.indexOf(categoryFilter)}}"
+      bindchange="onCategoryFilterChange"
+    >
+      <view class="category-selector">
+        <text class="selector-icon">🏷️</text>
+        <text class="selector-text">{{categoryFilter === 'all' ? '选择分类' : categoryFilter}}</text>
+        <text class="picker-arrow">↓</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 习惯表单 -->
+  <view class="card form-card" wx:if="{{showForm}}">
+    <view class="form-header">
+      <text class="form-title">{{editingHabit ? '编辑习惯' : '添加新习惯'}}</text>
+    </view>
+    
+    <habit-form 
+      initial-data="{{formData}}"
+      show-cancel="{{true}}"
+      bindsubmit="onFormSubmit"
+      bindcancel="hideForm"
+    />
+  </view>
+
+  <!-- 习惯列表 -->
+  <view class="habits-container">
+    <block wx:if="{{filteredHabits.length === 0}}">
+      <view class="empty-state">
+        <view class="empty-icon">
+          <text class="calendar-icon">📅</text>
+        </view>
+        <text class="empty-title">
+          {{habits.length === 0 ? '开始您的习惯之旅' : '没有找到相关习惯'}}
+        </text>
+        <text class="empty-subtitle">
+          {{habits.length === 0 
+            ? '添加第一个习惯，让每一天都有意义'
+            : '试试调整筛选条件，或添加新的习惯'
+          }}
+        </text>
+        <button 
+          wx:if="{{habits.length === 0}}"
+          class="btn-primary"
+          bindtap="showAddForm"
+        >
+          <text class="icon">+</text>
+          添加第一个习惯
+        </button>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="habits-grid">
+        <habit-card
+          wx:for="{{filteredHabits}}"
+          wx:key="id"
+          habit="{{item}}"
+          show-actions="{{true}}"
+          bindedit="onEditHabit"
+          binddelete="onDeleteHabit"
+          bindtoggleActive="onToggleActive"
+        />
+      </view>
+    </block>
+  </view>
+</view>

@@ -1,0 +1,48 @@
+<!--components/habit-card/habit-card.wxml-->
+<view class="habit-card {{habit.isActive ? '' : 'inactive'}}">
+  <view class="card-header">
+    <view class="habit-info">
+      <view class="category-icon {{categoryColorClass}}">
+        <text class="icon">{{categoryIcon}}</text>
+      </view>
+      <view class="habit-details">
+        <text class="habit-name">{{habit.name}}</text>
+        <view class="habit-tags">
+          <text class="category-tag {{categoryColorClass}}">
+            <text>{{habit.category}}</text>
+          </text>
+          <text class="frequency-tag">
+            <text>{{habit.targetFrequency === 'daily' ? '每天' : '每周'}}</text>
+          </text>
+        </view>
+      </view>
+    </view>
+    
+    <view wx:if="{{showActions}}" class="card-actions">
+      <view 
+        class="action-btn toggle {{habit.isActive ? 'active' : 'inactive'}}"
+        bindtap="onToggleActive"
+      >
+        <text class="toggle-icon">{{habit.isActive ? '⏸️' : '▶️'}}</text>
+      </view>
+      
+      <view class="action-btn edit" bindtap="onEdit">
+        <text class="edit-icon">✏️</text>
+      </view>
+      
+      <view class="action-btn delete" bindtap="onDelete">
+        <text class="delete-icon">🗑️</text>
+      </view>
+    </view>
+  </view>
+  
+  <text wx:if="{{habit.description}}" class="habit-description">
+    {{habit.description}}
+  </text>
+  
+  <view class="card-footer">
+    <text class="created-date">
+      创建于 {{formattedDate}}
+    </text>
+  </view>
+</view>

@@ -1,0 +1,138 @@
+<!--pages/record/record.wxml-->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="header">
+    <view class="title-section">
+      <text class="page-title">今日打卡</text>
+      <text class="page-subtitle">坚持每一天，成就更好的自己</text>
+    </view>
+    <view class="progress-section">
+      <view class="progress-circle">
+        <text class="progress-text">{{stats.percentage}}%</text>
+      </view>
+      <view class="progress-info">
+        <text class="progress-label">今日完成度</text>
+        <text class="progress-detail">{{stats.completed}}/{{stats.total}} 个习惯</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 日历部分 -->
+  <view class="calendar-section card">
+    <view class="calendar-header">
+      <view class="month-controls">
+        <view 
+          class="nav-btn"
+          data-direction="prev"
+          bindtap="navigateMonth"
+        >
+          ‹
+        </view>
+        <text class="month-display">{{currentYear}}年{{monthName}}</text>
+        <view 
+          class="nav-btn"
+          data-direction="next"
+          bindtap="navigateMonth"
+        >
+          ›
+        </view>
+      </view>
+      <view class="today-btn" bindtap="goToCurrentMonth">
+        今天
+      </view>
+    </view>
+
+    <!-- 星期标题 -->
+    <view class="weekdays">
+      <text class="weekday">一</text>
+      <text class="weekday">二</text>
+      <text class="weekday">三</text>
+      <text class="weekday">四</text>
+      <text class="weekday">五</text>
+      <text class="weekday">六</text>
+      <text class="weekday">日</text>
+    </view>
+
+    <!-- 日历网格 -->
+    <view class="calendar-grid">
+      <view
+        wx:for="{{calendarDays}}"
+        wx:key="dateStr"
+        class="calendar-day {{item.isCurrentMonth ? 'current-month' : 'other-month'}} {{item.isToday ? 'today' : ''}} {{item.isSelected ? 'selected' : ''}}"
+        data-date-str="{{item.dateStr}}"
+        bindtap="selectDate"
+      >
+        {{item.date}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 习惯列表 -->
+  <view class="habits-section card">
+    <view class="habits-header">
+      <text class="habits-summary">
+        {{habitsWithStatus.length === 0 ? '暂无习惯' : habitsWithStatus.length + ' 个习惯'}}
+      </text>
+    </view>
+
+    <view wx:if="{{habitsWithStatus.length === 0}}" class="empty-state">
+      <view class="empty-icon">
+        <text class="empty-emoji">📝</text>
+      </view>
+      <text class="empty-title">还没有添加任何习惯</text>
+      <text class="empty-subtitle">开始添加您的第一个习惯吧</text>
+      <button class="btn-primary" bindtap="goToAddHabit">
+        <text class="icon">+</text>
+        去添加习惯
+      </button>
+    </view>
+
+    <view wx:else class="habits-list">
+      <view 
+        wx:for="{{habitsWithStatus}}"
+        wx:key="id"
+        class="habit-item"
+      >
+        <view class="habit-info">
+          <view class="habit-indicator"></view>
+          <view class="habit-details">
+            <text class="habit-name">{{item.name}}</text>
+            <text class="habit-category">{{item.category}}</text>
+          </view>
+        </view>
+
+        <view class="habit-actions">
+          <view
+            class="completion-btn {{item.isCompleted ? 'completed' : 'pending'}}"
+            data-habit-id="{{item.id}}"
+            bindtap="toggleHabitRecord"
+          >
+            <text wx:if="{{item.isCompleted}}" class="check-icon">✓</text>
+          </view>
+          
+          <view class="status-label {{item.isCompleted ? 'completed' : 'pending'}}">
+            {{item.isCompleted ? '已完成' : (selectedDate === utils.getToday() ? '待完成' : '未完成')}}
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<wxs module="utils">
+  var getToday = function() {
+    var date = getDate();
+    var year = date.getFullYear();
+    var month = date.getMonth() + 1;
+    var day = date.getDate();
+    
+    month = month < 10 ? '0' + month : month;
+    day = day < 10 ? '0' + day : day;
+    
+    return year + '-' + month + '-' + day;
+  };
+  
+  module.exports = {
+    getToday: getToday
+  };
+</wxs>

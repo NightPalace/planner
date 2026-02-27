@@ -1,0 +1,77 @@
+<!--components/habit-form/habit-form.wxml-->
+<view class="habit-form">
+  <view class="form-item">
+    <text class="form-label">习惯名称 *</text>
+    <input 
+      class="form-input"
+      placeholder="例如：每天喝8杯水"
+      value="{{formData.name}}"
+      data-field="name"
+      bindinput="onInputChange"
+    />
+  </view>
+
+  <view class="form-item">
+    <text class="form-label">描述</text>
+    <textarea 
+      class="form-textarea"
+      placeholder="详细描述这个习惯..."
+      value="{{formData.description}}"
+      data-field="description"
+      bindinput="onInputChange"
+    />
+  </view>
+
+  <view class="form-item">
+    <text class="form-label">分类</text>
+    <picker 
+      range="{{categories}}"
+      value="{{categories.indexOf(formData.category)}}"
+      bindchange="onCategoryChange"
+    >
+      <view class="form-picker">
+        {{formData.category}}
+        <text class="picker-arrow">↓</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="form-item">
+    <text class="form-label">目标频率</text>
+    <radio-group 
+      class="radio-group"
+      bindchange="onFrequencyChange"
+    >
+      <label class="radio-item">
+        <radio value="daily" checked="{{formData.targetFrequency === 'daily'}}" />
+        <text>每天</text>
+      </label>
+      <label class="radio-item">
+        <radio value="weekly" checked="{{formData.targetFrequency === 'weekly'}}" />
+        <text>每周</text>
+      </label>
+    </radio-group>
+  </view>
+
+  <view class="form-item">
+    <checkbox-group bindchange="onActiveToggle">
+      <label class="checkbox-item">
+        <checkbox value="active" checked="{{formData.isActive}}" />
+        <text>启用此习惯</text>
+      </label>
+    </checkbox-group>
+  </view>
+
+  <view class="form-actions">
+    <button class="btn-primary" bindtap="onSubmit">
+      <text class="save-icon">💾</text> 保存习惯
+    </button>
+    <button 
+      wx:if="{{showCancel}}"
+      class="btn-secondary" 
+      bindtap="onCancel"
+    >
+      取消
+    </button>
+  </view>
+</view>
